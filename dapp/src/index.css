@@ -1,0 +1,32 @@
+/* index.css */
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+
+  /* Ảnh nền chính – file nằm trong public/bg-main.jpg */
+  background: url("/bg-main4.jpg") center center fixed no-repeat;
+  background-size: cover;
+  
+
+  /* Cho chữ dễ đọc hơn trên nền hình */
+  color: #20323f;
+}
+
+/* Đảm bảo app chiếm full chiều cao */
+#root {
+  min-height: 100vh;
+}

@@ -1,0 +1,129 @@
+:root {
+  --color-bg: #bcfefe;         /* vẫn giữ để dùng chỗ khác nếu cần */
+  --color-primary: #2d99ae;
+  --color-accent: #2d99ae;
+}
+
+/* Wrapper chính của React App */
+.App {
+  min-height: 100vh;
+  /* KHÔNG đặt background ở đây để không che body */
+}
+
+/* Vùng nội dung chính ở giữa – tất cả page nằm trong đây */
+.app-content-wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+/* ================= NAVBAR ================= */
+
+/* Thanh navbar tổng (bọc <NavBar /> trong App.js) */
+.navbar-shell {
+  background-color: #0c5776; /* xanh đậm hơn để nổi trên nền hình */
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Logo / title bên trái */
+.navbar-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+/* Gắn vào <Menu> (AntD) bên trong NavBar */
+.navbar-menu {
+  background: transparent !important;
+  border-bottom: none !important;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Màu chữ & icon mặc định */
+.navbar-menu .ant-menu-item,
+.navbar-menu .ant-menu-submenu-title {
+  color: #e8f5f2 !important;
+}
+
+.navbar-menu .ant-menu-item a {
+  color: inherit;
+  font-weight: 500;
+}
+
+/* ========== HOVER ========== */
+.navbar-menu .ant-menu-item:hover,
+.navbar-menu .ant-menu-submenu-title:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.navbar-menu .ant-menu-item:hover a,
+.navbar-menu .ant-menu-item:hover .anticon {
+  color: #ffffff !important;
+}
+
+/* ========== ITEM ĐANG CHỌN (ACTIVE) ========== */
+
+.navbar-menu .ant-menu-item-selected,
+.navbar-menu .ant-menu-submenu-selected {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.navbar-menu .ant-menu-item-selected a,
+.navbar-menu .ant-menu-item-selected .anticon {
+  color: #ffffff !important;
+}
+
+/* Ẩn gạch chân màu mặc định, chỉ dùng màu trắng nhẹ */
+.navbar-menu.ant-menu-horizontal > .ant-menu-item::after,
+.navbar-menu.ant-menu-horizontal > .ant-menu-submenu::after {
+  border-bottom: 2px solid transparent !important;
+}
+
+.navbar-menu.ant-menu-horizontal > .ant-menu-item-selected::after,
+.navbar-menu.ant-menu-horizontal > .ant-menu-item-active::after,
+.navbar-menu.ant-menu-horizontal > .ant-menu-item:hover::after {
+  border-bottom-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ================= GLOBAL TONE ================= */
+
+/* Semantic UI primary button */
+.ui.primary.button {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.ui.primary.button:hover {
+  background-color: #257d8c;
+  border-color: #257d8c;
+}
+
+/* Heading dùng màu primary nhẹ */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--color-primary);
+}
+
+/* AntD Alert nếu có dùng */
+.ant-alert {
+  margin-bottom: 16px;
+}
+
+/* Cho layout AntD trong suốt để không che nền */
+.ant-layout,
+.ant-layout-content,
+.ant-layout-header,
+.ant-layout-footer {
+  background: transparent !important;
+}

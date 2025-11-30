@@ -1,0 +1,1697 @@
+{
+  "contractName": "MultiPartyConsensusMock",
+  "abi": [
+    {
+      "inputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "transactionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "signer",
+          "type": "address"
+        }
+      ],
+      "name": "Confirmed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "transactionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "signer",
+          "type": "address"
+        }
+      ],
+      "name": "Executed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "transactionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "old",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "current",
+          "type": "uint256"
+        }
+      ],
+      "name": "RequirementChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "SignerAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "SignerRemoved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "transactionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "signer",
+          "type": "address"
+        }
+      ],
+      "name": "Submitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "WhitelistAdminAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "WhitelistAdminRemoved",
+      "type": "event"
+    },
+    {
+      "constant": true,
+      "inputs": [],
+      "name": "MAX_SIGNER_COUNT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "signer",
+          "type": "address"
+        }
+      ],
+      "name": "addSigner",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "addWhitelistAdmin",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "confirmations",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "transactionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getConfirmationsCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "r",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "c",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "isSigner",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "isWhitelistAdmin",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [],
+      "name": "renounceSigner",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [],
+      "name": "renounceWhitelistAdmin",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "required",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [],
+      "name": "status",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [],
+      "name": "totalSigners",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tid",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "requirement",
+          "type": "uint256"
+        }
+      ],
+      "name": "changeRequirement",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "mode",
+          "type": "bool"
+        }
+      ],
+      "name": "setStatus",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.5.16+commit.9c3226ce\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"transactionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"Confirmed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"transactionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"Executed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"transactionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"old\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"current\",\"type\":\"uint256\"}],\"name\":\"RequirementChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"SignerAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"SignerRemoved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"transactionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"Submitted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"WhitelistAdminAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"WhitelistAdminRemoved\",\"type\":\"event\"},{\"constant\":true,\"inputs\":[],\"name\":\"MAX_SIGNER_COUNT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"internalType\":\"address\",\"name\":\"signer\",\"type\":\"address\"}],\"name\":\"addSigner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"addWhitelistAdmin\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"tid\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"requirement\",\"type\":\"uint256\"}],\"name\":\"changeRequirement\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"confirmations\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"transactionId\",\"type\":\"uint256\"}],\"name\":\"getConfirmationsCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"r\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"c\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"isSigner\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"isWhitelistAdmin\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[],\"name\":\"renounceSigner\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[],\"name\":\"renounceWhitelistAdmin\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"required\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":false,\"inputs\":[{\"internalType\":\"bool\",\"name\":\"mode\",\"type\":\"bool\"}],\"name\":\"setStatus\",\"outputs\":[],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"status\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"},{\"constant\":true,\"inputs\":[],\"name\":\"totalSigners\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"payable\":false,\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"methods\":{}},\"userdoc\":{\"methods\":{}}},\"settings\":{\"compilationTarget\":{\"project:/contracts/mocks/MultiPartyConsensusMock.sol\":\"MultiPartyConsensusMock\"},\"evmVersion\":\"istanbul\",\"libraries\":{},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"project:/contracts/MultiSig.sol\":{\"keccak256\":\"0x2fe4d1020e7b4f6890c2ff08296112939769fdca119bbcc21ee60e3674d16278\",\"urls\":[\"bzz-raw://0cb97bf53eb7ee325d80e9a319413931c00400b3a3de484d58b3d01d11afe2cb\",\"dweb:/ipfs/QmfCmG7HDaGJNGoTVTemAHu5GySjaZjcaJ1A3QgfCezukg\"]},\"project:/contracts/mocks/MultiPartyConsensusMock.sol\":{\"keccak256\":\"0xbb91b3c9c8156a1b8fdb2711dbeb7724506d88265de50164a190e32984170786\",\"urls\":[\"bzz-raw://a3c5ead192d4930ddb32f955a4d64700b73597a43219189968736ce31a7195eb\",\"dweb:/ipfs/QmPCS8VJidSECHjQjmwSrp8wP5K4Xx4To7THzYUybVQhTN\"]},\"project:/node_modules/openzeppelin-solidity/contracts/GSN/Context.sol\":{\"keccak256\":\"0x90a3995645af7562d84b9d69363ffa5ae7217714ab61e951bf7bc450f40e4061\",\"urls\":[\"bzz-raw://216ef9d6b614db4eb46970b4e84903f2534a45572dd30a79f0041f1a5830f436\",\"dweb:/ipfs/QmNPrJ4MWKUAWzKXpUqeyKRUfosaoANZAqXgvepdrCwZAG\"]},\"project:/node_modules/openzeppelin-solidity/contracts/access/Roles.sol\":{\"keccak256\":\"0xb002c378d7b82a101bd659c341518953ca0919d342c0a400196982c0e7e7bcdb\",\"urls\":[\"bzz-raw://00a788c4631466c220b385bdd100c571d24b2deccd657615cfbcef6cadf669a4\",\"dweb:/ipfs/QmTEwDbjJNxmMNCDMqtuou3dyM8Wtp8Q9NFvn7SAVM7Jf3\"]},\"project:/node_modules/openzeppelin-solidity/contracts/access/roles/SignerRole.sol\":{\"keccak256\":\"0x8252a9c9aa6908ce8c7df868e2609e9994b78179d2daf0781d8315117479210e\",\"urls\":[\"bzz-raw://170cf6c10bac24a7352f5198fdace32447f54189a3b29a32e9b9802d697fad66\",\"dweb:/ipfs/QmRi9CuNP1q13uGXQWMgYFT88CPisUyKh42cNmymhUFjgs\"]},\"project:/node_modules/openzeppelin-solidity/contracts/access/roles/WhitelistAdminRole.sol\":{\"keccak256\":\"0x68a31c5d88d371650921f970f37ff38c63dce2a214ac7ab6f455bd857f79e8b4\",\"urls\":[\"bzz-raw://87e7a003bf53ab7242420d1330e9e1be9509d5c0576dfc4641f85ff125f4ef6a\",\"dweb:/ipfs/QmNQo7b8dn9bxdUtSWinF32EnJYurCzAnMjcfRmJwGv5iC\"]},\"project:/node_modules/openzeppelin-solidity/contracts/math/SafeMath.sol\":{\"keccak256\":\"0x640b6dee7a4b830bdfd52b5031a07fc2b12209f5b2e29e5d364a7d37f69d8076\",\"urls\":[\"bzz-raw://31113152e1ddb78fe7a4197f247591ca894e93f916867beb708d8e747b6cc74f\",\"dweb:/ipfs/QmbZaJyXdpsYGykVhHH9qpVGQg9DGCxE2QufbCUy3daTgq\"]}},\"version\":1}",
+  "bytecode": "0x60806040526001600560006101000a81548160ff0219169083151502179055503480156200002c57600080fd5b506200004d620000416200007360201b60201c565b6200007b60201b60201c565b6200006d620000616200007360201b60201c565b620000dc60201b60201c565b62000301565b600033905090565b620000968160006200013d60201b62000f551790919060201c565b8073ffffffffffffffffffffffffffffffffffffffff167f47d1c22a25bb3a5d4e481b9b1e6944c2eade3181a0a20b495ed61d35b5323f2460405160405180910390a250565b620000f78160016200013d60201b62000f551790919060201c565b8073ffffffffffffffffffffffffffffffffffffffff167f22380c05984257a1cb900161c713dd71d39e74820f1aea43bd3f1bdd2096129960405160405180910390a250565b6200014f82826200022160201b60201c565b15620001c3576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601f8152602001807f526f6c65733a206163636f756e7420616c72656164792068617320726f6c650081525060200191505060405180910390fd5b60018260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055505050565b60008073ffffffffffffffffffffffffffffffffffffffff168273ffffffffffffffffffffffffffffffffffffffff161415620002aa576040517f08c379a0000000000000000000000000000000000000000000000000000000008152600401808060200182810382526022815260200180620015756022913960400191505060405180910390fd5b8260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff16905092915050565b61126480620003116000396000f3fe608060405234801561001057600080fd5b50600436106100ea5760003560e01c80637df73e271161008c578063d1a6264811610066578063d1a6264814610328578063d4c3fd8214610346578063e5c8b03d146103be578063eb12d61e146103c8576100ea565b80637df73e2714610227578063bb5f747b14610283578063bce800e5146102df576100ea565b80634c5a628c116100c85780634c5a628c1461018b5780635c40f6f41461019557806362dfa1be146101c55780637362d9c8146101e3576100ea565b806316ce5d54146100ef5780631b73f83014610127578063200d2ed214610169575b600080fd5b6101256004803603604081101561010557600080fd5b81019080803590602001909291908035906020019092919050505061040c565b005b6101536004803603602081101561013d57600080fd5b810190808035906020019092919050505061047f565b6040518082815260200191505060405180910390f35b610171610497565b604051808215151515815260200191505060405180910390f35b6101936104aa565b005b6101c3600480360360208110156101ab57600080fd5b810190808035151590602001909291905050506104bc565b005b6101cd610838565b6040518082815260200191505060405180910390f35b610225600480360360208110156101f957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061083d565b005b6102696004803603602081101561023d57600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506108ae565b604051808215151515815260200191505060405180910390f35b6102c56004803603602081101561029957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506108cb565b604051808215151515815260200191505060405180910390f35b61030b600480360360208110156102f557600080fd5b81019080803590602001909291905050506108e8565b604051808381526020018281526020019250505060405180910390f35b61033061091f565b6040518082815260200191505060405180910390f35b61037c6004803603604081101561035c57600080fd5b810190808035906020019092919080359060200190929190505050610925565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6103c6610970565b005b61040a600480360360208110156103de57600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190505050610982565b005b61041c6104176109ff565b6108ae565b610471576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b61047b8282610a07565b5050565b60026020528060005260406000206000915090505481565b600560009054906101000a900460ff1681565b6104ba6104b56109ff565b610b76565b565b6104cc6104c76109ff565b6108ae565b610521576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b600161052d8133610bd0565b156105a0576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260188152602001807f43616c6c657220616c726561647920636f6e6669726d6564000000000000000081525060200191505060405180910390fd5b600460008281526020019081526020016000203390806001815401808255809150509060018203906000526020600020016000909192909190916101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055505060016004600083815260200190815260200160002080549050141561067f573373ffffffffffffffffffffffffffffffffffffffff16817fa1a7fb1df88af97284790f533c84a4284660c23f7631de9a03a258de840e4c1560405160405180910390a36106c4565b3373ffffffffffffffffffffffffffffffffffffffff16817f6f220d98c15dbd07fdc24781b682ea34f92411fc61b83c761dd927afbe02d3fd60405160405180910390a35b6002600082815260200190815260200160002054600460008381526020019081526020016000208054905010610834573373ffffffffffffffffffffffffffffffffffffffff16817f7271f8b3d48d26ccc839c0f424fe9e12fe4e058108b58c096c078659c7fbadf660405160405180910390a3600560009054906101000a900460ff16151582151514156107c1576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252600d8152602001807f696e76616c696465206d6f64650000000000000000000000000000000000000081525060200191505060405180910390fd5b81600560006101000a81548160ff021916908315150217905550600060405190808252806020026020018201604052801561080b5781602001602082028038833980820191505090505b5060046000838152602001908152602001600020908051906020019061083292919061108a565b505b5050565b603281565b61084d6108486109ff565b6108cb565b6108a2576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260408152602001806111c06040913960400191505060405180910390fd5b6108ab81610c95565b50565b60006108c4826000610cef90919063ffffffff16565b9050919050565b60006108e1826001610cef90919063ffffffff16565b9050919050565b6000806002600084815260200190815260200160002054915060046000848152602001908152602001600020805490509050915091565b60035481565b6004602052816000526040600020818154811061093e57fe5b906000526020600020016000915091509054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b61098061097b6109ff565b610dcd565b565b61099261098d6109ff565b6108ae565b6109e7576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b6109f081610e27565b60016003540160038190555050565b600033905090565b610a10336108cb565b80610a205750610a1f336108ae565b5b610a75576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260258152602001806111586025913960400191505060405180910390fd5b818160326001600354011080610a8c575060035481105b80610a975750600081145b80610aa457506000600354145b610b16576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601e8152602001807f496e76616c696420726571756972656d656e7420636f6e646974696f6e73000081525060200191505060405180910390fd5b826002600086815260200190815260200160002054857ff5b03ab58a1952aac29bce6c360edbb659ac190a28a6aabbc0d3203e3e41d94360405160405180910390a482600260008681526020019081526020016000208190555050505050565b610b8a816001610e9890919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f0a8eb35e5ca14b3d6f28e4abf2f128dbab231a58b56e89beb5d636115001e16560405160405180910390a250565b600080600090505b6004600085815260200190815260200160002080549050811015610c89578273ffffffffffffffffffffffffffffffffffffffff16600460008681526020019081526020016000208281548110610c2b57fe5b9060005260206000200160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415610c7c576001915050610c8f565b8080600101915050610bd8565b50600090505b92915050565b610ca9816001610f5590919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f22380c05984257a1cb900161c713dd71d39e74820f1aea43bd3f1bdd2096129960405160405180910390a250565b60008073ffffffffffffffffffffffffffffffffffffffff168273ffffffffffffffffffffffffffffffffffffffff161415610d76576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602281526020018061119e6022913960400191505060405180910390fd5b8260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff16905092915050565b610de1816000610e9890919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f3525e22824a8a7df2c9a6029941c824cf95b6447f1e13d5128fd3826d35afe8b60405160405180910390a250565b610e37610e326109ff565b6108ae565b610e8c576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b610e9581611030565b50565b610ea28282610cef565b610ef7576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602181526020018061117d6021913960400191505060405180910390fd5b60008260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055505050565b610f5f8282610cef565b15610fd2576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601f8152602001807f526f6c65733a206163636f756e7420616c72656164792068617320726f6c650081525060200191505060405180910390fd5b60018260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055505050565b611044816000610f5590919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f47d1c22a25bb3a5d4e481b9b1e6944c2eade3181a0a20b495ed61d35b5323f2460405160405180910390a250565b828054828255906000526020600020908101928215611103579160200282015b828111156111025782518260006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550916020019190600101906110aa565b5b5090506111109190611114565b5090565b61115491905b8082111561115057600081816101000a81549073ffffffffffffffffffffffffffffffffffffffff02191690555060010161111a565b5090565b9056fe4d7573742062652061207369676e6572206f722077686974656c69737465642061646d696e526f6c65733a206163636f756e7420646f6573206e6f74206861766520726f6c65526f6c65733a206163636f756e7420697320746865207a65726f206164647265737357686974656c69737441646d696e526f6c653a2063616c6c657220646f6573206e6f742068617665207468652057686974656c69737441646d696e20726f6c655369676e6572526f6c653a2063616c6c657220646f6573206e6f74206861766520746865205369676e657220726f6c65a265627a7a72315820b7a557407c0f48681379ed420859281e8e93415ad53c657f16c32b5cb09ce7df64736f6c63430005100032526f6c65733a206163636f756e7420697320746865207a65726f2061646472657373",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100ea5760003560e01c80637df73e271161008c578063d1a6264811610066578063d1a6264814610328578063d4c3fd8214610346578063e5c8b03d146103be578063eb12d61e146103c8576100ea565b80637df73e2714610227578063bb5f747b14610283578063bce800e5146102df576100ea565b80634c5a628c116100c85780634c5a628c1461018b5780635c40f6f41461019557806362dfa1be146101c55780637362d9c8146101e3576100ea565b806316ce5d54146100ef5780631b73f83014610127578063200d2ed214610169575b600080fd5b6101256004803603604081101561010557600080fd5b81019080803590602001909291908035906020019092919050505061040c565b005b6101536004803603602081101561013d57600080fd5b810190808035906020019092919050505061047f565b6040518082815260200191505060405180910390f35b610171610497565b604051808215151515815260200191505060405180910390f35b6101936104aa565b005b6101c3600480360360208110156101ab57600080fd5b810190808035151590602001909291905050506104bc565b005b6101cd610838565b6040518082815260200191505060405180910390f35b610225600480360360208110156101f957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919050505061083d565b005b6102696004803603602081101561023d57600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506108ae565b604051808215151515815260200191505060405180910390f35b6102c56004803603602081101561029957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506108cb565b604051808215151515815260200191505060405180910390f35b61030b600480360360208110156102f557600080fd5b81019080803590602001909291905050506108e8565b604051808381526020018281526020019250505060405180910390f35b61033061091f565b6040518082815260200191505060405180910390f35b61037c6004803603604081101561035c57600080fd5b810190808035906020019092919080359060200190929190505050610925565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6103c6610970565b005b61040a600480360360208110156103de57600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190505050610982565b005b61041c6104176109ff565b6108ae565b610471576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b61047b8282610a07565b5050565b60026020528060005260406000206000915090505481565b600560009054906101000a900460ff1681565b6104ba6104b56109ff565b610b76565b565b6104cc6104c76109ff565b6108ae565b610521576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b600161052d8133610bd0565b156105a0576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260188152602001807f43616c6c657220616c726561647920636f6e6669726d6564000000000000000081525060200191505060405180910390fd5b600460008281526020019081526020016000203390806001815401808255809150509060018203906000526020600020016000909192909190916101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055505060016004600083815260200190815260200160002080549050141561067f573373ffffffffffffffffffffffffffffffffffffffff16817fa1a7fb1df88af97284790f533c84a4284660c23f7631de9a03a258de840e4c1560405160405180910390a36106c4565b3373ffffffffffffffffffffffffffffffffffffffff16817f6f220d98c15dbd07fdc24781b682ea34f92411fc61b83c761dd927afbe02d3fd60405160405180910390a35b6002600082815260200190815260200160002054600460008381526020019081526020016000208054905010610834573373ffffffffffffffffffffffffffffffffffffffff16817f7271f8b3d48d26ccc839c0f424fe9e12fe4e058108b58c096c078659c7fbadf660405160405180910390a3600560009054906101000a900460ff16151582151514156107c1576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252600d8152602001807f696e76616c696465206d6f64650000000000000000000000000000000000000081525060200191505060405180910390fd5b81600560006101000a81548160ff021916908315150217905550600060405190808252806020026020018201604052801561080b5781602001602082028038833980820191505090505b5060046000838152602001908152602001600020908051906020019061083292919061108a565b505b5050565b603281565b61084d6108486109ff565b6108cb565b6108a2576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260408152602001806111c06040913960400191505060405180910390fd5b6108ab81610c95565b50565b60006108c4826000610cef90919063ffffffff16565b9050919050565b60006108e1826001610cef90919063ffffffff16565b9050919050565b6000806002600084815260200190815260200160002054915060046000848152602001908152602001600020805490509050915091565b60035481565b6004602052816000526040600020818154811061093e57fe5b906000526020600020016000915091509054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b61098061097b6109ff565b610dcd565b565b61099261098d6109ff565b6108ae565b6109e7576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b6109f081610e27565b60016003540160038190555050565b600033905090565b610a10336108cb565b80610a205750610a1f336108ae565b5b610a75576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260258152602001806111586025913960400191505060405180910390fd5b818160326001600354011080610a8c575060035481105b80610a975750600081145b80610aa457506000600354145b610b16576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601e8152602001807f496e76616c696420726571756972656d656e7420636f6e646974696f6e73000081525060200191505060405180910390fd5b826002600086815260200190815260200160002054857ff5b03ab58a1952aac29bce6c360edbb659ac190a28a6aabbc0d3203e3e41d94360405160405180910390a482600260008681526020019081526020016000208190555050505050565b610b8a816001610e9890919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f0a8eb35e5ca14b3d6f28e4abf2f128dbab231a58b56e89beb5d636115001e16560405160405180910390a250565b600080600090505b6004600085815260200190815260200160002080549050811015610c89578273ffffffffffffffffffffffffffffffffffffffff16600460008681526020019081526020016000208281548110610c2b57fe5b9060005260206000200160009054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff161415610c7c576001915050610c8f565b8080600101915050610bd8565b50600090505b92915050565b610ca9816001610f5590919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f22380c05984257a1cb900161c713dd71d39e74820f1aea43bd3f1bdd2096129960405160405180910390a250565b60008073ffffffffffffffffffffffffffffffffffffffff168273ffffffffffffffffffffffffffffffffffffffff161415610d76576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602281526020018061119e6022913960400191505060405180910390fd5b8260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff16905092915050565b610de1816000610e9890919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f3525e22824a8a7df2c9a6029941c824cf95b6447f1e13d5128fd3826d35afe8b60405160405180910390a250565b610e37610e326109ff565b6108ae565b610e8c576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004018080602001828103825260308152602001806112006030913960400191505060405180910390fd5b610e9581611030565b50565b610ea28282610cef565b610ef7576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252602181526020018061117d6021913960400191505060405180910390fd5b60008260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055505050565b610f5f8282610cef565b15610fd2576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601f8152602001807f526f6c65733a206163636f756e7420616c72656164792068617320726f6c650081525060200191505060405180910390fd5b60018260000160008373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060006101000a81548160ff0219169083151502179055505050565b611044816000610f5590919063ffffffff16565b8073ffffffffffffffffffffffffffffffffffffffff167f47d1c22a25bb3a5d4e481b9b1e6944c2eade3181a0a20b495ed61d35b5323f2460405160405180910390a250565b828054828255906000526020600020908101928215611103579160200282015b828111156111025782518260006101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff160217905550916020019190600101906110aa565b5b5090506111109190611114565b5090565b61115491905b8082111561115057600081816101000a81549073ffffffffffffffffffffffffffffffffffffffff02191690555060010161111a565b5090565b9056fe4d7573742062652061207369676e6572206f722077686974656c69737465642061646d696e526f6c65733a206163636f756e7420646f6573206e6f74206861766520726f6c65526f6c65733a206163636f756e7420697320746865207a65726f206164647265737357686974656c69737441646d696e526f6c653a2063616c6c657220646f6573206e6f742068617665207468652057686974656c69737441646d696e20726f6c655369676e6572526f6c653a2063616c6c657220646f6573206e6f74206861766520746865205369676e657220726f6c65a265627a7a72315820b7a557407c0f48681379ed420859281e8e93415ad53c657f16c32b5cb09ce7df64736f6c63430005100032",
+  "sourceMap": "52:406:8:-;;;126:4;105:25;;;;;;;;;;;;;;;;;;;;138:28;8:9:-1;5:2;;;30:1;27;20:12;5:2;138:28:8;318:24:12;329:12;:10;;;:12;;:::i;:::-;318:10;;;:24;;:::i;:::-;476:32:13;495:12;:10;;;:12;;:::i;:::-;476:18;;;:32;;:::i;:::-;52:406:8;;788:96:9;833:15;867:10;860:17;;788:96;:::o;786:119:12:-;842:21;855:7;842:8;:12;;;;;;:21;;;;:::i;:::-;890:7;878:20;;;;;;;;;;;;786:119;:::o;1040:143:13:-;1104:29;1125:7;1104:16;:20;;;;;;:29;;;;:::i;:::-;1168:7;1148:28;;;;;;;;;;;;1040:143;:::o;260:175:10:-;337:18;341:4;347:7;337:3;;;:18;;:::i;:::-;336:19;328:63;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;424:4;401;:11;;:20;413:7;401:20;;;;;;;;;;;;;;;;:27;;;;;;;;;;;;;;;;;;260:175;;:::o;779:200::-;851:4;894:1;875:21;;:7;:21;;;;867:68;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;952:4;:11;;:20;964:7;952:20;;;;;;;;;;;;;;;;;;;;;;;;;945:27;;779:200;;;;:::o;52:406:8:-;;;;;;;",
+  "deployedSourceMap": "52:406:8:-;;;;8:9:-1;5:2;;;30:1;27;20:12;5:2;52:406:8;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;172:133;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;172:133:8;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;457:43:6;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;457:43:6;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;105:25:8;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;941:93:13;;;:::i;:::-;;310:146:8;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;310:146:8;;;;;;;;;;;;;;;;;;;:::i;:::-;;373:45:6;;;:::i;:::-;;;;;;;;;;;;;;;;;;;821:114:13;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;821:114:13;;;;;;;;;;;;;;;;;;;:::i;:::-;;494:107:12;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;494:107:12;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;692:123:13;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;692:123:13;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;2740:187:6;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;2740:187:6;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;;;506:27;;;:::i;:::-;;;;;;;;;;;;;;;;;;;539:50;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;539:50:6;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;703:77:12;;;:::i;:::-;;2227:170:6;;;;;;13:2:-1;8:3;5:11;2:2;;;29:1;26;19:12;2:2;2227:170:6;;;;;;;;;;;;;;;;;;;:::i;:::-;;172:133:8;395:22:12;404:12;:10;:12::i;:::-;395:8;:22::i;:::-;387:83;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;263:35:8;282:3;286:11;263:18;:35::i;:::-;172:133;;:::o;457:43:6:-;;;;;;;;;;;;;;;;;:::o;105:25:8:-;;;;;;;;;;;;;:::o;941:93:13:-;992:35;1014:12;:10;:12::i;:::-;992:21;:35::i;:::-;941:93::o;310:146:8:-;395:22:12;404:12;:10;:12::i;:::-;395:8;:22::i;:::-;387:83;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;374:1:8;1461:45:6;1481:13;1495:10;1461:19;:45::i;:::-;1460:46;1452:82;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;1544:13;:28;1558:13;1544:28;;;;;;;;;;;1578:10;1544:45;;39:1:-1;33:3;27:10;23:18;57:10;52:3;45:23;79:10;72:17;;0:93;1544:45:6;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;1642:1;1603:13;:28;1617:13;1603:28;;;;;;;;;;;:35;;;;:40;1599:182;;;1688:10;1664:35;;1674:13;1664:35;;;;;;;;;;1599:182;;;1759:10;1735:35;;1745:13;1735:35;;;;;;;;;;1599:182;1842:8;:23;1851:13;1842:23;;;;;;;;;;;;1803:13;:28;1817:13;1803:28;;;;;;;;;;;:35;;;;:62;1799:208;;1909:10;1886:34;;1895:13;1886:34;;;;;;;;;;403:6:8;;;;;;;;;;;395:14;;:4;:14;;;;387:39;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;445:4;436:6;;:13;;;;;;;;;;;;;;;;;;1994:1:6;1980:16;;;;;;;;;;;;;;;;;;;;;;29:2:-1;21:6;17:15;117:4;105:10;97:6;88:34;148:4;140:6;136:17;126:27;;0:157;1980:16:6;;;;1949:13;:28;1963:13;1949:28;;;;;;;;;;;:47;;;;;;;;;;;;:::i;:::-;;1799:208;480:1:12;310:146:8;:::o;373:45:6:-;416:2;373:45;:::o;821:114:13:-;569:30;586:12;:10;:12::i;:::-;569:16;:30::i;:::-;561:107;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;901:27;920:7;901:18;:27::i;:::-;821:114;:::o;494:107:12:-;550:4;573:21;586:7;573:8;:12;;:21;;;;:::i;:::-;566:28;;494:107;;;:::o;692:123:13:-;756:4;779:29;800:7;779:16;:20;;:29;;;;:::i;:::-;772:36;;692:123;;;:::o;2740:187:6:-;2814:9;2824;2848:8;:23;2857:13;2848:23;;;;;;;;;;;;2845:26;;2885:13;:28;2899:13;2885:28;;;;;;;;;;;:35;;;;2881:39;;2740:187;;;:::o;506:27::-;;;;:::o;539:50::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::o;703:77:12:-;746:27;760:12;:10;:12::i;:::-;746:13;:27::i;:::-;703:77::o;2227:170:6:-;395:22:12;404:12;:10;:12::i;:::-;395:8;:22::i;:::-;387:83;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;2326:23:6;2342:6;2326:15;:23::i;:::-;2389:1;2374:12;;:16;2359:12;:31;;;;2227:170;:::o;788:96:9:-;833:15;867:10;860:17;;788:96;:::o;2404:330:6:-;1279:28;1296:10;1279:16;:28::i;:::-;:52;;;;1311:20;1320:10;1311:8;:20::i;:::-;1279:52;1271:101;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;2570:13;2584:9;416:2;1029:1;1014:12;;:16;:35;:79;;;;1081:12;;1069:9;:24;1014:79;:113;;;;1126:1;1113:9;:14;1014:113;:150;;;;1163:1;1147:12;;:17;1014:150;1005:193;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;2672:9;2648:8;:23;2657:13;2648:23;;;;;;;;;;;;2634:13;2615:67;;;;;;;;;;2718:9;2692:8;:23;2701:13;2692:23;;;;;;;;;;;:35;;;;1382:1;;2404:330;;:::o;1189:151:13:-;1256:32;1280:7;1256:16;:23;;:32;;;;:::i;:::-;1325:7;1303:30;;;;;;;;;;;;1189:151;:::o;2934:314:6:-;3023:4;3044:9;3056:1;3044:13;;3039:181;3063:13;:28;3077:13;3063:28;;;;;;;;;;;:35;;;;3059:1;:39;3039:181;;;3158:6;3123:41;;:13;:28;3137:13;3123:28;;;;;;;;;;;3152:1;3123:31;;;;;;;;;;;;;;;;;;;;;;;;;:41;;;3119:91;;;3191:4;3184:11;;;;;3119:91;3100:3;;;;;;;3039:181;;;;3236:5;3229:12;;2934:314;;;;;:::o;1040:143:13:-;1104:29;1125:7;1104:16;:20;;:29;;;;:::i;:::-;1168:7;1148:28;;;;;;;;;;;;1040:143;:::o;779:200:10:-;851:4;894:1;875:21;;:7;:21;;;;867:68;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;952:4;:11;;:20;964:7;952:20;;;;;;;;;;;;;;;;;;;;;;;;;945:27;;779:200;;;;:::o;911:127:12:-;970:24;986:7;970:8;:15;;:24;;;;:::i;:::-;1023:7;1009:22;;;;;;;;;;;;911:127;:::o;607:90::-;395:22;404:12;:10;:12::i;:::-;395:8;:22::i;:::-;387:83;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;671:19;682:7;671:10;:19::i;:::-;607:90;:::o;510:180:10:-;589:18;593:4;599:7;589:3;:18::i;:::-;581:64;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;678:5;655:4;:11;;:20;667:7;655:20;;;;;;;;;;;;;;;;:28;;;;;;;;;;;;;;;;;;510:180;;:::o;260:175::-;337:18;341:4;347:7;337:3;:18::i;:::-;336:19;328:63;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;424:4;401;:11;;:20;413:7;401:20;;;;;;;;;;;;;;;;:27;;;;;;;;;;;;;;;;;;260:175;;:::o;786:119:12:-;842:21;855:7;842:8;:12;;:21;;;;:::i;:::-;890:7;878:20;;;;;;;;;;;;786:119;:::o;52:406:8:-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;;:::o;:::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::o",
+  "source": "pragma solidity ^0.5.8;\n\nimport \"../MultiSig.sol\";\n\ncontract MultiPartyConsensusMock is MultiSig {\n\n\n    bool public status = true;\n\n\n    constructor() public {\n    }\n\n    function changeRequirement(uint256 tid, uint256 requirement) external onlySigner {\n        changeRequirements(tid,requirement);\n    }\n    function setStatus(bool mode) external onlySigner onlyConfirmed(1) {\n        require(mode != status,\"invalide mode\");\n        status = mode;\n    }\n}\n",
+  "sourcePath": "/Users/sun/Desktop/ổ đĩa dương/nam3/BT-bitcoin/btl-bitcoin/flight-delay-insurance/contracts/mocks/MultiPartyConsensusMock.sol",
+  "ast": {
+    "absolutePath": "project:/contracts/mocks/MultiPartyConsensusMock.sol",
+    "exportedSymbols": {
+      "MultiPartyConsensusMock": [
+        2902
+      ]
+    },
+    "id": 2903,
+    "nodeType": "SourceUnit",
+    "nodes": [
+      {
+        "id": 2854,
+        "literals": [
+          "solidity",
+          "^",
+          "0.5",
+          ".8"
+        ],
+        "nodeType": "PragmaDirective",
+        "src": "0:23:8"
+      },
+      {
+        "absolutePath": "project:/contracts/MultiSig.sol",
+        "file": "../MultiSig.sol",
+        "id": 2855,
+        "nodeType": "ImportDirective",
+        "scope": 2903,
+        "sourceUnit": 2814,
+        "src": "25:25:8",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "baseContracts": [
+          {
+            "arguments": null,
+            "baseName": {
+              "contractScope": null,
+              "id": 2856,
+              "name": "MultiSig",
+              "nodeType": "UserDefinedTypeName",
+              "referencedDeclaration": 2813,
+              "src": "88:8:8",
+              "typeDescriptions": {
+                "typeIdentifier": "t_contract$_MultiSig_$2813",
+                "typeString": "contract MultiSig"
+              }
+            },
+            "id": 2857,
+            "nodeType": "InheritanceSpecifier",
+            "src": "88:8:8"
+          }
+        ],
+        "contractDependencies": [
+          2813,
+          2929,
+          3224,
+          3331
+        ],
+        "contractKind": "contract",
+        "documentation": null,
+        "fullyImplemented": true,
+        "id": 2902,
+        "linearizedBaseContracts": [
+          2902,
+          2813,
+          3331,
+          3224,
+          2929
+        ],
+        "name": "MultiPartyConsensusMock",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "constant": false,
+            "id": 2860,
+            "name": "status",
+            "nodeType": "VariableDeclaration",
+            "scope": 2902,
+            "src": "105:25:8",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_bool",
+              "typeString": "bool"
+            },
+            "typeName": {
+              "id": 2858,
+              "name": "bool",
+              "nodeType": "ElementaryTypeName",
+              "src": "105:4:8",
+              "typeDescriptions": {
+                "typeIdentifier": "t_bool",
+                "typeString": "bool"
+              }
+            },
+            "value": {
+              "argumentTypes": null,
+              "hexValue": "74727565",
+              "id": 2859,
+              "isConstant": false,
+              "isLValue": false,
+              "isPure": true,
+              "kind": "bool",
+              "lValueRequested": false,
+              "nodeType": "Literal",
+              "src": "126:4:8",
+              "subdenomination": null,
+              "typeDescriptions": {
+                "typeIdentifier": "t_bool",
+                "typeString": "bool"
+              },
+              "value": "true"
+            },
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 2863,
+              "nodeType": "Block",
+              "src": "159:7:8",
+              "statements": []
+            },
+            "documentation": null,
+            "id": 2864,
+            "implemented": true,
+            "kind": "constructor",
+            "modifiers": [],
+            "name": "",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2861,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "149:2:8"
+            },
+            "returnParameters": {
+              "id": 2862,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "159:0:8"
+            },
+            "scope": 2902,
+            "src": "138:28:8",
+            "stateMutability": "nonpayable",
+            "superFunction": null,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 2878,
+              "nodeType": "Block",
+              "src": "253:52:8",
+              "statements": [
+                {
+                  "expression": {
+                    "argumentTypes": null,
+                    "arguments": [
+                      {
+                        "argumentTypes": null,
+                        "id": 2874,
+                        "name": "tid",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2866,
+                        "src": "282:3:8",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        }
+                      },
+                      {
+                        "argumentTypes": null,
+                        "id": 2875,
+                        "name": "requirement",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2868,
+                        "src": "286:11:8",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        },
+                        {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        }
+                      ],
+                      "id": 2873,
+                      "name": "changeRequirements",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2728,
+                      "src": "263:18:8",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_internal_nonpayable$_t_uint256_$_t_uint256_$returns$__$",
+                        "typeString": "function (uint256,uint256)"
+                      }
+                    },
+                    "id": 2876,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "263:35:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2877,
+                  "nodeType": "ExpressionStatement",
+                  "src": "263:35:8"
+                }
+              ]
+            },
+            "documentation": null,
+            "id": 2879,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [
+              {
+                "arguments": null,
+                "id": 2871,
+                "modifierName": {
+                  "argumentTypes": null,
+                  "id": 2870,
+                  "name": "onlySigner",
+                  "nodeType": "Identifier",
+                  "overloadedDeclarations": [],
+                  "referencedDeclaration": 3157,
+                  "src": "242:10:8",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_modifier$__$",
+                    "typeString": "modifier ()"
+                  }
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "242:10:8"
+              }
+            ],
+            "name": "changeRequirement",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2869,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2866,
+                  "name": "tid",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2879,
+                  "src": "199:11:8",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 2865,
+                    "name": "uint256",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "199:7:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2868,
+                  "name": "requirement",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2879,
+                  "src": "212:19:8",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 2867,
+                    "name": "uint256",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "212:7:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                }
+              ],
+              "src": "198:34:8"
+            },
+            "returnParameters": {
+              "id": 2872,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "253:0:8"
+            },
+            "scope": 2902,
+            "src": "172:133:8",
+            "stateMutability": "nonpayable",
+            "superFunction": null,
+            "visibility": "external"
+          },
+          {
+            "body": {
+              "id": 2900,
+              "nodeType": "Block",
+              "src": "377:79:8",
+              "statements": [
+                {
+                  "expression": {
+                    "argumentTypes": null,
+                    "arguments": [
+                      {
+                        "argumentTypes": null,
+                        "commonType": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        "id": 2892,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "argumentTypes": null,
+                          "id": 2890,
+                          "name": "mode",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2881,
+                          "src": "395:4:8",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "!=",
+                        "rightExpression": {
+                          "argumentTypes": null,
+                          "id": 2891,
+                          "name": "status",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2860,
+                          "src": "403:6:8",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "src": "395:14:8",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "argumentTypes": null,
+                        "hexValue": "696e76616c696465206d6f6465",
+                        "id": 2893,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "410:15:8",
+                        "subdenomination": null,
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_330362b50dab5b9d3cdfd916bcd03187e9cf58923061090f3e32414ba3e954f2",
+                          "typeString": "literal_string \"invalide mode\""
+                        },
+                        "value": "invalide mode"
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_330362b50dab5b9d3cdfd916bcd03187e9cf58923061090f3e32414ba3e954f2",
+                          "typeString": "literal_string \"invalide mode\""
+                        }
+                      ],
+                      "id": 2889,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4274,
+                        4275
+                      ],
+                      "referencedDeclaration": 4275,
+                      "src": "387:7:8",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 2894,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "387:39:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2895,
+                  "nodeType": "ExpressionStatement",
+                  "src": "387:39:8"
+                },
+                {
+                  "expression": {
+                    "argumentTypes": null,
+                    "id": 2898,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "argumentTypes": null,
+                      "id": 2896,
+                      "name": "status",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2860,
+                      "src": "436:6:8",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bool",
+                        "typeString": "bool"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "argumentTypes": null,
+                      "id": 2897,
+                      "name": "mode",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2881,
+                      "src": "445:4:8",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bool",
+                        "typeString": "bool"
+                      }
+                    },
+                    "src": "436:13:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "id": 2899,
+                  "nodeType": "ExpressionStatement",
+                  "src": "436:13:8"
+                }
+              ]
+            },
+            "documentation": null,
+            "id": 2901,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [
+              {
+                "arguments": null,
+                "id": 2884,
+                "modifierName": {
+                  "argumentTypes": null,
+                  "id": 2883,
+                  "name": "onlySigner",
+                  "nodeType": "Identifier",
+                  "overloadedDeclarations": [],
+                  "referencedDeclaration": 3157,
+                  "src": "349:10:8",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_modifier$__$",
+                    "typeString": "modifier ()"
+                  }
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "349:10:8"
+              },
+              {
+                "arguments": [
+                  {
+                    "argumentTypes": null,
+                    "hexValue": "31",
+                    "id": 2886,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": true,
+                    "kind": "number",
+                    "lValueRequested": false,
+                    "nodeType": "Literal",
+                    "src": "374:1:8",
+                    "subdenomination": null,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_rational_1_by_1",
+                      "typeString": "int_const 1"
+                    },
+                    "value": "1"
+                  }
+                ],
+                "id": 2887,
+                "modifierName": {
+                  "argumentTypes": null,
+                  "id": 2885,
+                  "name": "onlyConfirmed",
+                  "nodeType": "Identifier",
+                  "overloadedDeclarations": [],
+                  "referencedDeclaration": 2676,
+                  "src": "360:13:8",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_modifier$_t_uint256_$",
+                    "typeString": "modifier (uint256)"
+                  }
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "360:16:8"
+              }
+            ],
+            "name": "setStatus",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2882,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2881,
+                  "name": "mode",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2901,
+                  "src": "329:9:8",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bool",
+                    "typeString": "bool"
+                  },
+                  "typeName": {
+                    "id": 2880,
+                    "name": "bool",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "329:4:8",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                }
+              ],
+              "src": "328:11:8"
+            },
+            "returnParameters": {
+              "id": 2888,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "377:0:8"
+            },
+            "scope": 2902,
+            "src": "310:146:8",
+            "stateMutability": "nonpayable",
+            "superFunction": null,
+            "visibility": "external"
+          }
+        ],
+        "scope": 2903,
+        "src": "52:406:8"
+      }
+    ],
+    "src": "0:459:8"
+  },
+  "legacyAST": {
+    "attributes": {
+      "absolutePath": "project:/contracts/mocks/MultiPartyConsensusMock.sol",
+      "exportedSymbols": {
+        "MultiPartyConsensusMock": [
+          2902
+        ]
+      }
+    },
+    "children": [
+      {
+        "attributes": {
+          "literals": [
+            "solidity",
+            "^",
+            "0.5",
+            ".8"
+          ]
+        },
+        "id": 2854,
+        "name": "PragmaDirective",
+        "src": "0:23:8"
+      },
+      {
+        "attributes": {
+          "SourceUnit": 2814,
+          "absolutePath": "project:/contracts/MultiSig.sol",
+          "file": "../MultiSig.sol",
+          "scope": 2903,
+          "symbolAliases": [
+            null
+          ],
+          "unitAlias": ""
+        },
+        "id": 2855,
+        "name": "ImportDirective",
+        "src": "25:25:8"
+      },
+      {
+        "attributes": {
+          "contractDependencies": [
+            2813,
+            2929,
+            3224,
+            3331
+          ],
+          "contractKind": "contract",
+          "documentation": null,
+          "fullyImplemented": true,
+          "linearizedBaseContracts": [
+            2902,
+            2813,
+            3331,
+            3224,
+            2929
+          ],
+          "name": "MultiPartyConsensusMock",
+          "scope": 2903
+        },
+        "children": [
+          {
+            "attributes": {
+              "arguments": null
+            },
+            "children": [
+              {
+                "attributes": {
+                  "contractScope": null,
+                  "name": "MultiSig",
+                  "referencedDeclaration": 2813,
+                  "type": "contract MultiSig"
+                },
+                "id": 2856,
+                "name": "UserDefinedTypeName",
+                "src": "88:8:8"
+              }
+            ],
+            "id": 2857,
+            "name": "InheritanceSpecifier",
+            "src": "88:8:8"
+          },
+          {
+            "attributes": {
+              "constant": false,
+              "name": "status",
+              "scope": 2902,
+              "stateVariable": true,
+              "storageLocation": "default",
+              "type": "bool",
+              "visibility": "public"
+            },
+            "children": [
+              {
+                "attributes": {
+                  "name": "bool",
+                  "type": "bool"
+                },
+                "id": 2858,
+                "name": "ElementaryTypeName",
+                "src": "105:4:8"
+              },
+              {
+                "attributes": {
+                  "argumentTypes": null,
+                  "hexvalue": "74727565",
+                  "isConstant": false,
+                  "isLValue": false,
+                  "isPure": true,
+                  "lValueRequested": false,
+                  "subdenomination": null,
+                  "token": "bool",
+                  "type": "bool",
+                  "value": "true"
+                },
+                "id": 2859,
+                "name": "Literal",
+                "src": "126:4:8"
+              }
+            ],
+            "id": 2860,
+            "name": "VariableDeclaration",
+            "src": "105:25:8"
+          },
+          {
+            "attributes": {
+              "documentation": null,
+              "implemented": true,
+              "isConstructor": true,
+              "kind": "constructor",
+              "modifiers": [
+                null
+              ],
+              "name": "",
+              "scope": 2902,
+              "stateMutability": "nonpayable",
+              "superFunction": null,
+              "visibility": "public"
+            },
+            "children": [
+              {
+                "attributes": {
+                  "parameters": [
+                    null
+                  ]
+                },
+                "children": [],
+                "id": 2861,
+                "name": "ParameterList",
+                "src": "149:2:8"
+              },
+              {
+                "attributes": {
+                  "parameters": [
+                    null
+                  ]
+                },
+                "children": [],
+                "id": 2862,
+                "name": "ParameterList",
+                "src": "159:0:8"
+              },
+              {
+                "attributes": {
+                  "statements": [
+                    null
+                  ]
+                },
+                "children": [],
+                "id": 2863,
+                "name": "Block",
+                "src": "159:7:8"
+              }
+            ],
+            "id": 2864,
+            "name": "FunctionDefinition",
+            "src": "138:28:8"
+          },
+          {
+            "attributes": {
+              "documentation": null,
+              "implemented": true,
+              "isConstructor": false,
+              "kind": "function",
+              "name": "changeRequirement",
+              "scope": 2902,
+              "stateMutability": "nonpayable",
+              "superFunction": null,
+              "visibility": "external"
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "name": "tid",
+                      "scope": 2879,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint256",
+                          "type": "uint256"
+                        },
+                        "id": 2865,
+                        "name": "ElementaryTypeName",
+                        "src": "199:7:8"
+                      }
+                    ],
+                    "id": 2866,
+                    "name": "VariableDeclaration",
+                    "src": "199:11:8"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "name": "requirement",
+                      "scope": 2879,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint256",
+                          "type": "uint256"
+                        },
+                        "id": 2867,
+                        "name": "ElementaryTypeName",
+                        "src": "212:7:8"
+                      }
+                    ],
+                    "id": 2868,
+                    "name": "VariableDeclaration",
+                    "src": "212:19:8"
+                  }
+                ],
+                "id": 2869,
+                "name": "ParameterList",
+                "src": "198:34:8"
+              },
+              {
+                "attributes": {
+                  "parameters": [
+                    null
+                  ]
+                },
+                "children": [],
+                "id": 2872,
+                "name": "ParameterList",
+                "src": "253:0:8"
+              },
+              {
+                "attributes": {
+                  "arguments": null
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "argumentTypes": null,
+                      "overloadedDeclarations": [
+                        null
+                      ],
+                      "referencedDeclaration": 3157,
+                      "type": "modifier ()",
+                      "value": "onlySigner"
+                    },
+                    "id": 2870,
+                    "name": "Identifier",
+                    "src": "242:10:8"
+                  }
+                ],
+                "id": 2871,
+                "name": "ModifierInvocation",
+                "src": "242:10:8"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "attributes": {
+                          "argumentTypes": null,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "isStructConstructorCall": false,
+                          "lValueRequested": false,
+                          "names": [
+                            null
+                          ],
+                          "type": "tuple()",
+                          "type_conversion": false
+                        },
+                        "children": [
+                          {
+                            "attributes": {
+                              "argumentTypes": [
+                                {
+                                  "typeIdentifier": "t_uint256",
+                                  "typeString": "uint256"
+                                },
+                                {
+                                  "typeIdentifier": "t_uint256",
+                                  "typeString": "uint256"
+                                }
+                              ],
+                              "overloadedDeclarations": [
+                                null
+                              ],
+                              "referencedDeclaration": 2728,
+                              "type": "function (uint256,uint256)",
+                              "value": "changeRequirements"
+                            },
+                            "id": 2873,
+                            "name": "Identifier",
+                            "src": "263:18:8"
+                          },
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "overloadedDeclarations": [
+                                null
+                              ],
+                              "referencedDeclaration": 2866,
+                              "type": "uint256",
+                              "value": "tid"
+                            },
+                            "id": 2874,
+                            "name": "Identifier",
+                            "src": "282:3:8"
+                          },
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "overloadedDeclarations": [
+                                null
+                              ],
+                              "referencedDeclaration": 2868,
+                              "type": "uint256",
+                              "value": "requirement"
+                            },
+                            "id": 2875,
+                            "name": "Identifier",
+                            "src": "286:11:8"
+                          }
+                        ],
+                        "id": 2876,
+                        "name": "FunctionCall",
+                        "src": "263:35:8"
+                      }
+                    ],
+                    "id": 2877,
+                    "name": "ExpressionStatement",
+                    "src": "263:35:8"
+                  }
+                ],
+                "id": 2878,
+                "name": "Block",
+                "src": "253:52:8"
+              }
+            ],
+            "id": 2879,
+            "name": "FunctionDefinition",
+            "src": "172:133:8"
+          },
+          {
+            "attributes": {
+              "documentation": null,
+              "implemented": true,
+              "isConstructor": false,
+              "kind": "function",
+              "name": "setStatus",
+              "scope": 2902,
+              "stateMutability": "nonpayable",
+              "superFunction": null,
+              "visibility": "external"
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "name": "mode",
+                      "scope": 2901,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "bool",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "bool",
+                          "type": "bool"
+                        },
+                        "id": 2880,
+                        "name": "ElementaryTypeName",
+                        "src": "329:4:8"
+                      }
+                    ],
+                    "id": 2881,
+                    "name": "VariableDeclaration",
+                    "src": "329:9:8"
+                  }
+                ],
+                "id": 2882,
+                "name": "ParameterList",
+                "src": "328:11:8"
+              },
+              {
+                "attributes": {
+                  "parameters": [
+                    null
+                  ]
+                },
+                "children": [],
+                "id": 2888,
+                "name": "ParameterList",
+                "src": "377:0:8"
+              },
+              {
+                "attributes": {
+                  "arguments": null
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "argumentTypes": null,
+                      "overloadedDeclarations": [
+                        null
+                      ],
+                      "referencedDeclaration": 3157,
+                      "type": "modifier ()",
+                      "value": "onlySigner"
+                    },
+                    "id": 2883,
+                    "name": "Identifier",
+                    "src": "349:10:8"
+                  }
+                ],
+                "id": 2884,
+                "name": "ModifierInvocation",
+                "src": "349:10:8"
+              },
+              {
+                "children": [
+                  {
+                    "attributes": {
+                      "argumentTypes": null,
+                      "overloadedDeclarations": [
+                        null
+                      ],
+                      "referencedDeclaration": 2676,
+                      "type": "modifier (uint256)",
+                      "value": "onlyConfirmed"
+                    },
+                    "id": 2885,
+                    "name": "Identifier",
+                    "src": "360:13:8"
+                  },
+                  {
+                    "attributes": {
+                      "argumentTypes": null,
+                      "hexvalue": "31",
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": true,
+                      "lValueRequested": false,
+                      "subdenomination": null,
+                      "token": "number",
+                      "type": "int_const 1",
+                      "value": "1"
+                    },
+                    "id": 2886,
+                    "name": "Literal",
+                    "src": "374:1:8"
+                  }
+                ],
+                "id": 2887,
+                "name": "ModifierInvocation",
+                "src": "360:16:8"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "attributes": {
+                          "argumentTypes": null,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "isStructConstructorCall": false,
+                          "lValueRequested": false,
+                          "names": [
+                            null
+                          ],
+                          "type": "tuple()",
+                          "type_conversion": false
+                        },
+                        "children": [
+                          {
+                            "attributes": {
+                              "argumentTypes": [
+                                {
+                                  "typeIdentifier": "t_bool",
+                                  "typeString": "bool"
+                                },
+                                {
+                                  "typeIdentifier": "t_stringliteral_330362b50dab5b9d3cdfd916bcd03187e9cf58923061090f3e32414ba3e954f2",
+                                  "typeString": "literal_string \"invalide mode\""
+                                }
+                              ],
+                              "overloadedDeclarations": [
+                                4274,
+                                4275
+                              ],
+                              "referencedDeclaration": 4275,
+                              "type": "function (bool,string memory) pure",
+                              "value": "require"
+                            },
+                            "id": 2889,
+                            "name": "Identifier",
+                            "src": "387:7:8"
+                          },
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "commonType": {
+                                "typeIdentifier": "t_bool",
+                                "typeString": "bool"
+                              },
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": false,
+                              "lValueRequested": false,
+                              "operator": "!=",
+                              "type": "bool"
+                            },
+                            "children": [
+                              {
+                                "attributes": {
+                                  "argumentTypes": null,
+                                  "overloadedDeclarations": [
+                                    null
+                                  ],
+                                  "referencedDeclaration": 2881,
+                                  "type": "bool",
+                                  "value": "mode"
+                                },
+                                "id": 2890,
+                                "name": "Identifier",
+                                "src": "395:4:8"
+                              },
+                              {
+                                "attributes": {
+                                  "argumentTypes": null,
+                                  "overloadedDeclarations": [
+                                    null
+                                  ],
+                                  "referencedDeclaration": 2860,
+                                  "type": "bool",
+                                  "value": "status"
+                                },
+                                "id": 2891,
+                                "name": "Identifier",
+                                "src": "403:6:8"
+                              }
+                            ],
+                            "id": 2892,
+                            "name": "BinaryOperation",
+                            "src": "395:14:8"
+                          },
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "hexvalue": "696e76616c696465206d6f6465",
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "lValueRequested": false,
+                              "subdenomination": null,
+                              "token": "string",
+                              "type": "literal_string \"invalide mode\"",
+                              "value": "invalide mode"
+                            },
+                            "id": 2893,
+                            "name": "Literal",
+                            "src": "410:15:8"
+                          }
+                        ],
+                        "id": 2894,
+                        "name": "FunctionCall",
+                        "src": "387:39:8"
+                      }
+                    ],
+                    "id": 2895,
+                    "name": "ExpressionStatement",
+                    "src": "387:39:8"
+                  },
+                  {
+                    "children": [
+                      {
+                        "attributes": {
+                          "argumentTypes": null,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "operator": "=",
+                          "type": "bool"
+                        },
+                        "children": [
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "overloadedDeclarations": [
+                                null
+                              ],
+                              "referencedDeclaration": 2860,
+                              "type": "bool",
+                              "value": "status"
+                            },
+                            "id": 2896,
+                            "name": "Identifier",
+                            "src": "436:6:8"
+                          },
+                          {
+                            "attributes": {
+                              "argumentTypes": null,
+                              "overloadedDeclarations": [
+                                null
+                              ],
+                              "referencedDeclaration": 2881,
+                              "type": "bool",
+                              "value": "mode"
+                            },
+                            "id": 2897,
+                            "name": "Identifier",
+                            "src": "445:4:8"
+                          }
+                        ],
+                        "id": 2898,
+                        "name": "Assignment",
+                        "src": "436:13:8"
+                      }
+                    ],
+                    "id": 2899,
+                    "name": "ExpressionStatement",
+                    "src": "436:13:8"
+                  }
+                ],
+                "id": 2900,
+                "name": "Block",
+                "src": "377:79:8"
+              }
+            ],
+            "id": 2901,
+            "name": "FunctionDefinition",
+            "src": "310:146:8"
+          }
+        ],
+        "id": 2902,
+        "name": "ContractDefinition",
+        "src": "52:406:8"
+      }
+    ],
+    "id": 2903,
+    "name": "SourceUnit",
+    "src": "0:459:8"
+  },
+  "compiler": {
+    "name": "solc",
+    "version": "0.5.16+commit.9c3226ce.Emscripten.clang"
+  },
+  "networks": {},
+  "schemaVersion": "3.4.16",
+  "updatedAt": "2025-11-30T15:30:31.934Z",
+  "devdoc": {
+    "methods": {}
+  },
+  "userdoc": {
+    "methods": {}
+  }
+}
